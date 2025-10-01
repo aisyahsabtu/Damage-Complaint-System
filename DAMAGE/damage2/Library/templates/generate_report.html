@@ -1,0 +1,10 @@
+<h3>Export Complaint Report</h3>
+<form method="get" action="{% url 'generate_report' %}">
+    <label for="report_type">Choose Report Type:</label>
+    <select name="report_type" id="report_type">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+    </select>
+    <button type="submit" style="margin-left: 10px; padding: 5px 10px;">Download PDF</button>
+</form>

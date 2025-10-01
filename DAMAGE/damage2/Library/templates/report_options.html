@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Report | SMK Seri Menanti</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --accent: #fdd835;
+      --bg: #fffde7;
+      --card: #ffffff;
+      --font: 'Segoe UI', sans-serif;
+      --gray: #555;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-title img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+
+    .logo-title h1 {
+      font-size: 22px;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .back-btn {
+      background-color: var(--primary);
+      color: var(--accent);
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .back-btn:hover {
+      background-color: #333;
+      transform: translateY(-2px);
+    }
+
+    .form-card {
+      max-width: 550px;
+      margin: 0 auto;
+      background-color: var(--card);
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-left: 6px solid var(--accent);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .form-card h2 {
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 25px;
+      background-color: #fff;
+      color: var(--gray);
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 18px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--primary);
+      color: var(--accent);
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background-color: #333;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .logo-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo-title h1 {
+        font-size: 18px;
+      }
+
+      .back-btn {
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .form-card {
+        padding: 25px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-title">
+      <img src="https://i.pinimg.com/736x/2c/77/5d/2c775df112d5b0360260492ec76587da.jpg" alt="SMK Logo">
+      <h1>SMK Seri Menanti - Generate Report</h1>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <!-- Report Form -->
+  <div class="form-card">
+    <h2>📄 Generate Complaint Report</h2>
+    <form method="get" action="{% url 'generate_report' %}">
+      <label for="report_type">Select Report Type:</label>
+      <select name="report_type" id="report_type" required>
+        <option value="">-- Select Report Type --</option>
+        <option value="daily">🗓️ Daily</option>
+        <option value="weekly">📆 Weekly</option>
+        <option value="monthly">🗂️ Monthly</option>
+      </select>
+      <button type="submit">⬇️ Download PDF</button>
+    </form>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Complaints by Date | SMK Seri Menanti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #000000;
+      --accent: #fdd835;
+      --background: #fffde7;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background-color: var(--primary);
+      color: var(--accent);
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-container img {
+      height: 65px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+
+    .logo-container h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .dashboard-link {
+      color: var(--primary);
+      background-color: var(--accent);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .dashboard-link:hover {
+      background-color: #f4c700;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.6rem;
+      color: #222;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      margin-top: 5px;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: var(--accent);
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #222;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .logo-container h1 {
+        font-size: 1.1rem;
+      }
+
+      .dashboard-link {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="https://i.pinimg.com/736x/2c/77/5d/2c775df112d5b0360260492ec76587da.jpg" alt="System Logo">
+      <h1>SMK Seri Menanti - Search Complaints</h1>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="dashboard-link">← Back to Dashboard</a>
+  </header>
+
+  <div class="container">
+    <h2>Search Complaints by Date</h2>
+    <form method="get" action="{% url 'search_complaints_results' %}">
+      <label for="from">From Date:</label>
+      <input type="date" name="from" required>
+
+      <label for="to">To Date:</label>
+      <input type="date" name="to" required>
+
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </div>
+
+</body>
+</html>

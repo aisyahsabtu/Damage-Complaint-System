@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Results | SMK Seri Menanti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #000000;
+      --accent: #fdd835;
+      --background: #fffde7;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background-color: var(--primary);
+      color: var(--accent);
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-container img {
+      height: 65px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+
+    .logo-container h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .back-link {
+      color: var(--primary);
+      background-color: var(--accent);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-link:hover {
+      background-color: #f4c700;
+    }
+
+    .container {
+      max-width: 95%;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.6rem;
+      color: #222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    td {
+      background-color: #fff;
+    }
+
+    img {
+      max-width: 100px;
+      border-radius: 5px;
+    }
+
+    .status {
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .status.pending {
+      color: #fff;
+      background-color: #e53935;
+    }
+
+    .status.in_progress {
+      color: #000;
+      background-color: #fdd835;
+    }
+
+    .status.resolved {
+      color: #fff;
+      background-color: #43a047;
+    }
+
+    p.no-data {
+      text-align: center;
+      font-weight: 500;
+      color: #666;
+      margin-top: 30px;
+    }
+
+    .download-form {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .download-form button {
+      background-color: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .download-form button:hover {
+      background-color: #f4c700;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 0.9rem;
+      }
+
+      .logo-container h1 {
+        font-size: 1.1rem;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .back-link {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="https://i.pinimg.com/736x/2c/77/5d/2c775df112d5b0360260492ec76587da.jpg" alt="System Logo">
+      <h1>SMK Seri Menanti - Search Complaint Results</h1>
+    </div>
+    <a href="{% url 'search_complaints_by_date' %}" class="back-link">← Back to Search</a>
+  </header>
+
+  <div class="container">
+    <h2>Complaints from {{ from_date }} to {{ to_date }}</h2>
+
+    {% if complaints %}
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Date Submitted</th>
+            <th>Photo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for complaint in complaints %}
+          <tr>
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.user.username }}</td>
+            <td>{{ complaint.title }}</td>
+            <td>{{ complaint.description }}</td>
+            <td>{{ complaint.location }}</td>
+            <td>{{ complaint.get_category_display }}</td>
+            <td>
+              <span class="status {% if complaint.status == 'pending' %}pending{% elif complaint.status == 'in_progress' %}in_progress{% else %}resolved{% endif %}">
+                {{ complaint.get_status_display }}
+              </span>
+            </td>
+            <td>{{ complaint.date_submitted|date:"Y-m-d H:i" }}</td>
+            <td>
+              {% if complaint.photo %}
+                <img src="{{ complaint.photo.url }}" alt="Photo">
+              {% else %}
+                No photo
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <form method="post" action="{% url 'download_pdf_report' %}" class="download-form">
+        {% csrf_token %}
+        <input type="hidden" name="from_date" value="{{ from_date }}">
+        <input type="hidden" name="to_date" value="{{ to_date }}">
+        <button type="submit">📄 Download PDF Report</button>
+      </form>
+
+    {% else %}
+      <p class="no-data">No complaints found for the selected date range.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>
